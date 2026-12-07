@@ -25,52 +25,55 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn[aria-disabled=true]{opacity:.55;pointer-events:none}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
-.logo{font-family:Marcellus,serif;font-size:24px;letter-spacing:.16em;text-decoration:none}
-.nav{display:flex;gap:22px;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 0}.nav a:hover{color:var(--ink)}
+.top{position:fixed;inset:0 0 auto;z-index:10;color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.bar{background:#3d0a22;color:#f4e9ee;text-align:center;font-size:13px;letter-spacing:.08em;padding:8px 16px;text-transform:uppercase}
+.bar span+span::before{content:"";display:inline-block;width:1px;height:14px;background:currentColor;margin:0 12px;vertical-align:-2px;opacity:.7}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px max(4vw,16px)}
+.logo{font-family:Marcellus,serif;font-size:26px;letter-spacing:.18em;text-decoration:none;color:inherit;line-height:1}
+.logo small{display:block;font:400 9px/1.6 Jost,sans-serif;letter-spacing:.32em;opacity:.85}
+.nav{display:flex;gap:clamp(18px,3vw,40px)}.nav a{text-decoration:none;color:inherit;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:8px 0;opacity:.92}.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.tools{justify-self:end;display:flex;gap:10px;align-items:center}
+.top .share{background:transparent;color:inherit;border-color:currentColor}
+.top.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top.solid .bar{color:#f4e9ee}
+.mshop{display:none}
+@media(max-width:760px){.nav{display:none}.mshop{display:inline-flex}.top .wrap{grid-template-columns:1fr auto}.logo{font-size:22px}}
 </style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#home">SUNAYRA</a>
-  <nav class="nav"><a href="#collection">Collection</a><a href="#details">Details</a><a href="#order">How to order</a><button type="button" class="share" data-share>Share shop</button></nav>
-</div></header>
+<header class="top" id="top">
+  <div class="bar"><span>New collection</span><span>Noir · Selene · Luna</span></div>
+  <div class="wrap">
+    <a class="logo" href="#home">SUNAYRA<small>MODEST ABAYAS</small></a>
+    <nav class="nav"><a href="#home">Home</a><a href="#collection">Collection</a><a href="#details">Details</a><a href="#order">How to order</a></nav>
+    <div class="tools"><a class="share mshop" href="#collection" style="display:none"></a><button type="button" class="share" data-share>Share</button></div>
+  </div>
+</header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(56px,11vw,132px);letter-spacing:.06em}
-.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:30em;margin:22px 0 30px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.prints{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
-.prints a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:15px}
-.prints img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-.stage{position:relative;justify-self:end;width:min(100%,460px)}
-.stage .main{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:220px 220px 18px 18px;display:block;background:#ddd}
-.stage .peek{position:absolute;left:-14%;bottom:8%;width:42%;aspect-ratio:9/13;object-fit:cover;border-radius:14px;border:6px solid var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.18);background:#ccc}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.stage{justify-self:center;width:min(100%,400px)}.stage .peek{left:-4%}}
+.hero{position:relative;min-height:max(560px,100svh);display:grid;place-items:end center;color:#fff;text-align:center;overflow:hidden;background:#2a2326}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 8 14/.55) 0%,rgb(20 8 14/.08) 30%,rgb(20 8 14/.15) 55%,rgb(20 8 14/.72) 100%)}
+.hero .in{position:relative;z-index:1;padding:0 20px clamp(56px,10vh,110px);max-width:900px}
+.hero .kick{font:400 clamp(12px,1.2vw,15px)/1.5 Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;opacity:.95}
+.hero h1{font-size:clamp(40px,6.5vw,84px);letter-spacing:.04em;text-transform:uppercase;margin-bottom:28px;text-shadow:0 2px 24px rgb(0 0 0/.25)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .btn{background:#fff;color:#141314;border-color:#fff;border-radius:0;letter-spacing:.16em;text-transform:uppercase;font-size:14px;padding:0 30px}
+.hero .btn.ghost{background:transparent;color:#fff}
 </style>
-<section class="band" id="home"><div class="wrap hero">
-  <div>
-    <h1>SUNAYRA</h1>
-    <p class="lede">Flowing abayas, each with a matching scarf, in three prints: Noir, Selene and Luna. $90 per set.</p>
-    <div class="cta"><a class="btn" href="#collection">Shop the collection</a><a class="btn ghost" href="#order">How to order</a></div>
-    <div class="prints">
-      <a href="#stripe"><img src="media/stripe.jpg" alt="">Noir</a>
-      <a href="#lattice"><img src="media/lattice.jpg" alt="">Selene</a>
-      <a href="#bloom"><img src="media/bloom.jpg" alt="">Luna</a>
-    </div>
+<section class="hero" id="home">
+  <img src="media/hero-bg.jpg" alt="The three Sunayra abayas, Noir, Selene and Luna, on a clothing rail">
+  <div class="in">
+    <p class="kick">Abaya + matching scarf · $90 per set</p>
+    <h1>The First Collection</h1>
+    <div class="cta"><a class="btn" href="#collection">Shop now</a><a class="btn ghost" href="#order">How to order</a></div>
   </div>
-  <div class="stage">
-    <video class="main" src="media/detail.mp4" poster="media/detail-poster.jpg" autoplay muted loop playsinline aria-label="Close-up of the prints"></video>
-    <video class="peek" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline aria-label="The three Sunayra abayas on a rail"></video>
-  </div>
-</div></section>
+</section>
 
 <style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
@@ -132,10 +135,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .co input,.co select,.co textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Jost,sans-serif}
 .co textarea{min-height:80px;resize:vertical}
 .co input:focus-visible,.co select:focus-visible,.co textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.payid{border:1px solid var(--ink);border-radius:16px;padding:18px;background:var(--card)}
-.payid .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.payid .r:last-child{border:0}
-.payid .k{font-size:14px;color:var(--soft)}.payid .v{font-weight:500;font-size:18px;white-space:nowrap}
 .copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:14px Jost,sans-serif;cursor:pointer}
 .drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;cursor:pointer;background:var(--card)}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
@@ -172,7 +171,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .secure{font-size:13px;color:var(--soft);margin-top:12px}
 @media(max-width:760px){.spread{grid-template-columns:1fr}}
 </style>
-<section class="band" id="collection" style="padding-top:0"><div class="wrap">
+<section class="band" id="collection"><div class="wrap">
   <div class="head"><h2>The collection</h2><p>Every abaya comes with a matching scarf. Tap a piece to choose your size and order.</p></div>
   <div class="grid" id="list"></div>
 </div></section>
@@ -227,8 +226,6 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 {
 /* ============ EDIT HERE ============ */
 const SHOP = {
-  payId: "0411 801 904",          // your PayID, e.g. "0412 345 678" or "orders@sunayra.com.au"
-  payIdName: "",      // the name customers will see when they enter your PayID
   whatsapp: "61411801904",
   // Apple Pay / card: paste a Stripe Payment Link for each abaya (leave "" to show "coming soon")
   cardLinks: {
@@ -331,7 +328,6 @@ function orderNo(){
 function checkout(p,size,qty){
   const unit=parseFloat(p.price.replace(/[^0-9.]/g,''))||0, total=unit*qty, no=orderNo();
   const link=(SHOP.cardLinks||{})[p.id]||'';
-  const payId=SHOP.payId||'PayID coming soon';
   body.innerHTML=`<div class="co">
     <form id="of" novalidate>
       <h2>Checkout</h2>
@@ -381,7 +377,7 @@ function checkout(p,size,qty){
     e.preventDefault(); err.hidden=true;
     const bad=[...f.querySelectorAll('[required]')].find(el=>!el.checkValidity());
     if(bad){
-      err.textContent = bad.name==='paid' ? 'Please pay by PayID first, then tick the box.' :
+      err.textContent = 
         bad.name==='postcode' ? 'Please enter a 4-digit postcode.' :
         bad.name==='email' ? 'Please enter a valid email address.' : 'Please fill in all your details.';
       err.hidden=false; bad.scrollIntoView({block:'center'}); return;
@@ -399,9 +395,9 @@ function checkout(p,size,qty){
 function receipt(o){
   const card=o.method==='card';
   const rows=[['Order number',o.no],['Date',o.date],['Item',o.product+' abaya + matching scarf'],['Size',o.size],['Quantity',o.qty+' × '+o.unit],
-    [card?'Total (Apple Pay or card)':'Total paid by PayID',o.total],['Name',o.name],['Email',o.email],['Phone',o.phone],['Deliver to',o.address]];
+    ['Total (Apple Pay or card)',o.total],['Name',o.name],['Email',o.email],['Phone',o.phone],['Deliver to',o.address]];
   if(o.notes) rows.push(['Notes',o.notes]);
-  const tail=card?'I paid with Apple Pay / card.':'My PayID payment screenshot is attached.';
+  const tail='I paid with Apple Pay / card.';
   const text='Hi Sunayra! New order 🛍️\n\n'+rows.map(([k,v])=>k+': '+v).join('\n')+'\n\n'+tail;
   const wa=SHOP.whatsapp?'https://wa.me/'+SHOP.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(text):'';
   const pay=card?o.link+(o.link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(o.email)+'&client_reference_id='+encodeURIComponent(o.no):'';
@@ -416,8 +412,7 @@ function receipt(o){
       <div class="st"><b>2. Send us your order details</b>${waBtn('Send order on WhatsApp')}</div>
     </div>
     <p class="warn" style="margin:0 0 16px">Stripe emails you a payment receipt. Your order isn't sent to us until you tap Send on WhatsApp.</p>`
-    :`<p class="lede" style="color:var(--soft)"><strong style="color:var(--ink)">One last step:</strong> tap Send on WhatsApp, then attach your PayID payment screenshot before sending. Your order isn't sent to us until you do.</p>
-    <div style="margin-bottom:20px">${waBtn('Send order on WhatsApp')}</div>`}
+    :''}
     ${rows.map(([k,v])=>`<div class="ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
     <p class="warn">Take a screenshot of this to keep it. We'll confirm your payment and let you know when your order is on its way.</p>
     <div class="acts"><button type="button" class="btn ghost" id="cp">Copy order details</button><a class="btn ghost" href="#collection">Back to shop</a></div>
@@ -436,6 +431,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pd.classList.contai
 
 /* make sure muted videos start on phones */
 document.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})});
+const topEl=document.getElementById('top');
+const onScroll=()=>topEl.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 const SHOP_LINK='https://sunayra.shop';
 document.querySelectorAll('[data-share]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(SHOP_LINK);b.textContent='Link copied'}catch{b.textContent='sunayra.shop'}setTimeout(()=>b.textContent=t,2500)}});
 document.getElementById('yr').textContent = '© ' + new Date().getFullYear() + ' Sunayra';
