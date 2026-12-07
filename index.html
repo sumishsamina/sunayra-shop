@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunayra — The Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, elegant boutique — few colours, lots of air
+   IDEA: a printed lookbook — each set gets its own page spread
+   PICTURE: the hero rail video, tall and edge-to-edge, with a detail clip tucked over it
+   COLOUR and TYPE: ivory ground, ink black, one mauve accent lifted from the Bloom print; Marcellus + Jost
+   LAYOUT: hero spread, three lookbook spreads, order steps, footer */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#121112);--ink:light-dark(#141314,#efebe5);--soft:light-dark(#6b6662,#a9a39c);--line:light-dark(#dcd6cd,#2e2b2b);--card:light-dark(#ffffff,#1b1a1b);--acc:light-dark(#8a3a68,#d79bc0);--btn:light-dark(#141314,#efebe5);--btnInk:light-dark(#f6f3ee,#141314)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{font:500 16px Jost,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--btnInk);text-decoration:none;font-weight:500;letter-spacing:.02em;border:1px solid var(--btn);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Marcellus,serif;font-size:24px;letter-spacing:.16em;text-decoration:none}
+.nav{display:flex;gap:22px;flex-wrap:wrap}.nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:8px 0}.nav a:hover{color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home">SUNAYRA</a>
+  <nav class="nav"><a href="#collection">Collection</a><a href="#details">Details</a><a href="#order">How to order</a><button type="button" class="share" data-share>Share shop</button></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(56px,11vw,132px);letter-spacing:.06em}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:30em;margin:22px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.prints{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.prints a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.prints img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.stage{position:relative;justify-self:end;width:min(100%,460px)}
+.stage .main{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:220px 220px 18px 18px;display:block;background:#ddd}
+.stage .peek{position:absolute;left:-14%;bottom:8%;width:42%;aspect-ratio:9/13;object-fit:cover;border-radius:14px;border:6px solid var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.18);background:#ccc}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stage{justify-self:center;width:min(100%,400px)}.stage .peek{left:-4%}}
+</style>
+<section class="band" id="home"><div class="wrap hero">
+  <div>
+    <h1>SUNAYRA</h1>
+    <p class="lede">Flowing abayas, each with a matching scarf, in three prints: Noir, Selene and Luna. $90 per set.</p>
+    <div class="cta"><a class="btn" href="#collection">Shop the collection</a><a class="btn ghost" href="#order">How to order</a></div>
+    <div class="prints">
+      <a href="#stripe"><img src="media/stripe.jpg" alt="">Noir</a>
+      <a href="#lattice"><img src="media/lattice.jpg" alt="">Selene</a>
+      <a href="#bloom"><img src="media/bloom.jpg" alt="">Luna</a>
+    </div>
+  </div>
+  <div class="stage">
+    <video class="main" src="media/detail.mp4" poster="media/detail-poster.jpg" autoplay muted loop playsinline aria-label="Close-up of the prints"></video>
+    <video class="peek" src="media/hero.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline aria-label="The three Sunayra abayas on a rail"></video>
+  </div>
+</div></section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head h2{font-size:clamp(34px,5vw,52px)}.head p{color:var(--soft);margin:0;max-width:32em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,32px)}
+.card{display:block;text-decoration:none;color:inherit}
+.card .ph{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#ddd}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.card h3{font-size:clamp(20px,2.4vw,30px)}
+.card .pr{white-space:nowrap;font-size:16px}
+.card .sub{font-size:14px;color:var(--soft);margin-top:2px}
+.card .view{display:inline-block;margin-top:10px;font-size:14px;border-bottom:1px solid currentColor}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.card{scroll-snap-align:start}}
+.pd{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+.pd.open{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pd .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pd .back{min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500}
+.spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.others{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px}
+.others h4{font:400 24px Marcellus,serif;margin:0 0 16px}
+.others .grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.gal{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;border-radius:18px}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:#ddd;display:block;width:100%}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.dot.on{background:var(--ink)}
+.info .no{color:var(--acc);font-family:Marcellus,serif;font-size:18px}
+.info h3{font-size:clamp(38px,5vw,56px);margin:6px 0 14px}
+.info p{color:var(--soft);max-width:30em;margin:0 0 20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+.buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.price{font-family:Marcellus,serif;font-size:28px;white-space:nowrap}
+.price.tbc{font-family:Jost,sans-serif;font-size:16px;color:var(--soft)}
+.sizes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.sizes .lbl{font-size:15px;color:var(--soft);margin-right:6px}
+.sizes button{min-width:52px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Jost,sans-serif;cursor:pointer}
+.sizes button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qty{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.qty .lbl{font-size:15px;color:var(--soft)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.step button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;border-radius:12px}
+.step output{min-width:32px;text-align:center;font-weight:500}
+.total{font-size:15px;color:var(--soft);white-space:nowrap}
+.note{font-size:14px;color:var(--soft);margin:14px 0 0;max-width:30em}
+.co{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,48px);align-items:start}
+.co h2{font-size:clamp(30px,4vw,42px);margin-bottom:6px}
+.co .lede{color:var(--soft);margin:0 0 24px}
+.co fieldset{border:0;padding:0;margin:0 0 28px}
+.co legend{font:400 22px Marcellus,serif;margin-bottom:12px;padding:0}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fl .full{grid-column:1/-1}
+.co label{display:block;font-size:14px;color:var(--soft)}
+.co input,.co select,.co textarea{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:16px Jost,sans-serif}
+.co textarea{min-height:80px;resize:vertical}
+.co input:focus-visible,.co select:focus-visible,.co textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.payid{border:1px solid var(--ink);border-radius:16px;padding:18px;background:var(--card)}
+.payid .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.payid .r:last-child{border:0}
+.payid .k{font-size:14px;color:var(--soft)}.payid .v{font-weight:500;font-size:18px;white-space:nowrap}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:14px Jost,sans-serif;cursor:pointer}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;cursor:pointer;background:var(--card)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop img{max-height:220px;max-width:100%;border-radius:10px}
+.osum{position:sticky;top:84px;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.osum img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px}
+.osum h3{font-size:26px;margin-bottom:6px}
+.osum .ln{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:4px 0}
+.osum .tt{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-family:Marcellus,serif;font-size:22px}
+.err{color:#b3261e;margin:0 0 14px}
+.warn{font-size:14px;color:var(--soft);margin:10px 0 0}
+.rc{max-width:620px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+.rc .no{color:var(--acc);font-family:Marcellus,serif;font-size:18px}
+.rc .box{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--card)}
+.rc h2{font-size:clamp(32px,5vw,46px);margin-bottom:10px}
+.rc .ln{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rc .ln span:first-child{color:var(--soft)}.rc .ln span:last-child{text-align:right}
+.rc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:760px){.co{grid-template-columns:1fr}.osum{position:static;order:-1;display:grid;grid-template-columns:90px 1fr;gap:4px 14px}.osum img{grid-row:span 5;margin:0}.fl{grid-template-columns:1fr}}
+@media print{.top,.pd .bar,.rc .acts,.foot,#home,#collection,#details,#order{display:none!important}.pd{position:static;display:block}body{overflow:visible!important}}
+.pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.pm label{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;color:var(--ink);font-size:16px;font-weight:500}
+.pm label small{font-weight:400;color:var(--soft);font-size:13px}
+.pm input{position:absolute;opacity:0;width:1px;height:1px}
+.pm label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pm label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.pm label:has(input:disabled){opacity:.5;cursor:default}
+.steps2{counter-reset:k;display:grid;gap:14px;margin:0 0 22px}
+.steps2 .st{display:grid;gap:8px}.steps2 .st b{font-weight:500}
+@media(max-width:520px){.pm{grid-template-columns:1fr}}
+.sizes button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.stk{font-size:14px;color:var(--acc);margin:-12px 0 18px;min-height:1.2em}
+.card.out img{filter:grayscale(.6);opacity:.7}
+.secure{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:760px){.spread{grid-template-columns:1fr}}
+</style>
+<section class="band" id="collection" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>The collection</h2><p>Every abaya comes with a matching scarf. Tap a piece to choose your size and order.</p></div>
+  <div class="grid" id="list"></div>
+</div></section>
+
+<style>
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.det video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;display:block;background:#ccc}
+.detband{background:var(--ink);color:var(--bg)}
+.detband h2{font-size:clamp(34px,5vw,52px);margin-bottom:12px}.detband p{opacity:.75;max-width:34em;margin:0 0 32px}
+.det figcaption{margin-top:10px;font-size:15px;opacity:.8}.det figure{margin:0}
+@media(max-width:600px){.det{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.det figure{scroll-snap-align:start}}
+</style>
+<section class="band detband" id="details"><div class="wrap">
+  <h2>Up close</h2>
+  <p>Three prints, one easy silhouette. A long, open-front abaya that falls to the floor, paired with a scarf in the same print.</p>
+  <div class="det">
+    <figure><video src="media/stripe.mp4" poster="media/stripe-poster.jpg" muted loop playsinline autoplay></video><figcaption>Noir</figcaption></figure>
+    <figure><video src="media/lattice.mp4" poster="media/lattice-poster.jpg" muted loop playsinline autoplay></video><figcaption>Selene</figcaption></figure>
+    <figure><video src="media/bloom.mp4" poster="media/bloom-poster.jpg" muted loop playsinline autoplay></video><figcaption>Luna</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid var(--ink);padding-top:18px}
+.steps h3{font-size:26px;margin-bottom:8px}.steps p{color:var(--soft);margin:0}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="order"><div class="wrap">
+  <div class="head"><h2>How to order</h2></div>
+  <ol class="steps">
+    <li><h3>Choose your print</h3><p>Pick Noir, Selene or Luna and choose your size: 54, 56, 58 or 60.</p></li>
+    <li><h3>Pay securely</h3><p>Enter your delivery address, then pay with Apple Pay, Google Pay or card on a secure Stripe page.</p></li>
+    <li><h3>Send it on WhatsApp</h3><p>Tap Send on WhatsApp so we have your order details. We'll confirm and post your order.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:32px max(5vw,16px);text-align:center;color:var(--soft);font-size:14px}
+.foot .logo{display:block;color:var(--ink);margin-bottom:8px}
+.foot .sl{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;color:var(--ink);font-size:16px}
+.share{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
+</style>
+<div class="pd" id="pd" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="bar"><a class="back" href="#collection">&#8592; Back to collection</a><span class="logo" style="font-size:20px">SUNAYRA</span></div>
+  <div id="pdBody"></div>
+</div>
+
+<footer class="foot"><a class="logo" href="#home">SUNAYRA</a><p class="sl">Share the shop: <a href="https://sunayra.shop">sunayra.shop</a><button type="button" class="share" data-share>Copy link</button></p><span id="yr"></span></footer>
+
+<script>
+{
+/* ============ EDIT HERE ============ */
+const SHOP = {
+  payId: "0411 801 904",          // your PayID, e.g. "0412 345 678" or "orders@sunayra.com.au"
+  payIdName: "",      // the name customers will see when they enter your PayID
+  whatsapp: "61411801904",
+  // Apple Pay / card: paste a Stripe Payment Link for each abaya (leave "" to show "coming soon")
+  cardLinks: {
+    stripe:  "https://buy.stripe.com/fZudRbezGb6fgJQ9YAcs800",   // Noir
+    lattice: "https://buy.stripe.com/eVq4gB4Z6fmvals7Qscs801",   // Selene
+    bloom:   "https://buy.stripe.com/7sYcN78bi2zJ79g2w8cs802"    // Luna
+  }        // your WhatsApp number with country code, no + or spaces, e.g. "61412345678"
+};
+/* price: e.g. "$90"
+   stock: pieces left in each size. Update these after each sale. 0 = sold out. */
+const PRODUCTS = [
+  {id:"stripe",  name:"Noir",  price:"$90", stock:{"54":2,"56":5,"58":4,"60":1},
+   text:"Bold ivory and navy bands across a deep black ground, with a long vertical stripe framing the front. Comes with a matching striped scarf.",
+   tags:["Black, ivory and navy","Abaya + matching scarf","Floor length"]},
+  {id:"lattice", name:"Selene", price:"$90", stock:{"54":0,"56":3,"58":0,"60":0},
+   text:"A fine black-and-white geometric print that reads as soft grey from a distance. Finished with black trim at the cuffs, with a matching scarf.",
+   tags:["Black and white","Abaya + matching scarf","Floor length"]},
+  {id:"bloom",   name:"Luna",   price:"$90", stock:{"54":0,"56":1,"58":0,"60":0},
+   text:"Sweeping leaves in mauve, cocoa and ink on a light ivory ground. The airiest of the three, with a matching scarf.",
+   tags:["Ivory, mauve and brown","Abaya + matching scarf","Floor length"]}
+];
+const SIZES = ["54","56","58","60"];
+/* =================================== */
+
+const list=document.getElementById('list'), pd=document.getElementById('pd'), body=document.getElementById('pdBody');
+const left=(p,z)=>(p.stock||{})[z]||0;
+const inStock=p=>SIZES.filter(z=>left(p,z)>0);
+const card=p=>`<a class="card${inStock(p).length?'':' out'}" href="#${p.id}">
+    <div class="ph"><img src="media/${p.id}.jpg" alt="${p.name} abaya and scarf"></div>
+    <div class="row"><h3>${p.name}</h3><span class="pr">${p.price}</span></div>
+    <div class="sub">${inStock(p).length?'Sizes '+inStock(p).join(', '):'Sold out'}</div><span class="view">${inStock(p).length?'View &amp; order':'View'}</span></a>`;
+list.innerHTML=PRODUCTS.map(card).join('');
+
+const MAX_QTY=10;
+function detail(p){
+  const i=PRODUCTS.indexOf(p);
+  body.innerHTML=`<article class="spread" id="d-${p.id}">
+    <div class="gal">
+      <div class="track" tabindex="0" aria-label="${p.name} gallery">
+        <img src="media/${p.id}.jpg" alt="${p.name} abaya and scarf on a clothing rail">
+        <video src="media/${p.id}.mp4" poster="media/${p.id}-poster.jpg" muted loop playsinline autoplay aria-label="${p.name} abaya video"></video>
+      </div>
+      <div class="ctrl"><button class="prev" aria-label="Previous">&#8592;</button><span class="dot on"></span><span class="dot"></span><button class="next" aria-label="Next">&#8594;</button></div>
+    </div>
+    <div class="info">
+      <span class="no">No. ${i+1}</span>
+      <h3>${p.name}</h3>
+      <p>${p.text}</p>
+      <ul class="tags">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="sizes" role="radiogroup" aria-label="Size"><span class="lbl">Size</span>
+        ${SIZES.map(z=>`<button type="button" role="radio" aria-checked="false" data-size="${z}" ${left(p,z)?'':'disabled aria-label="Size '+z+' sold out"'}>${z}</button>`).join('')}</div>
+      <p class="stk" aria-live="polite"></p>
+      <div class="qty"><span class="lbl">Quantity</span>
+        <div class="step"><button type="button" class="minus" aria-label="One less">&#8722;</button><output aria-live="polite">1</output><button type="button" class="plus" aria-label="One more">+</button></div>
+        <span class="total"></span></div>
+      <div class="buy"><span class="price${p.price?'':' tbc'}">${p.price||'Price coming soon'}</span>
+        <button type="button" class="btn pay" aria-disabled="true">Choose a size</button></div>
+      <div class="secure">Pay securely with Apple Pay, Google Pay or card.</div>
+      <p class="note">Want more than one in different sizes? Order each size separately, or message us and we'll put it together for you.</p>
+    </div></article>
+  <div class="others"><h4>You may also like</h4><div class="grid">${PRODUCTS.filter(x=>x!==p).map(card).join('')}</div></div>`;
+
+  const g=body.querySelector('.gal'), tr=g.querySelector('.track'), dots=g.querySelectorAll('.dot');
+  const go=d=>{const n=Math.round(tr.scrollLeft/tr.clientWidth)+d;tr.scrollTo({left:Math.max(0,Math.min(1,n))*tr.clientWidth,behavior:'smooth'})};
+  g.querySelector('.prev').onclick=()=>go(-1); g.querySelector('.next').onclick=()=>go(1);
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  tr.addEventListener('scroll',()=>{const n=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===n))},{passive:true});
+
+  const stk=body.querySelector('.stk'), btns=body.querySelectorAll('.sizes button'), pay=body.querySelector('.pay'), out=body.querySelector('.step output'), total=body.querySelector('.total');
+  const unit=parseFloat((p.price||'').replace(/[^0-9.]/g,''))||0;
+  let size='', qty=1;
+  const update=()=>{
+    out.textContent=qty;
+    total.textContent=unit&&qty>1?qty+' × $'+unit+' = $'+(unit*qty):'';
+    if(!pay)return;
+    stk.textContent=size?(left(p,size)===1?'Last one in size '+size:left(p,size)+' left in size '+size):(inStock(p).length?'':'Sold out in all sizes');
+    if(!inStock(p).length){pay.textContent='Sold out';pay.setAttribute('aria-disabled','true');return}
+    if(!size){pay.textContent='Choose a size';pay.setAttribute('aria-disabled','true');return}
+    pay.textContent='Order '+qty+(qty>1?' pieces':' piece')+', size '+size;
+    pay.removeAttribute('aria-disabled');
+  };
+  pay.onclick=()=>{if(size)checkout(p,size,qty)};
+  btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-checked',x===b));size=b.dataset.size;qty=Math.min(qty,left(p,size));update()});
+  body.querySelector('.minus').onclick=()=>{if(qty>1){qty--;update()}};
+  body.querySelector('.plus').onclick=()=>{const cap=size?left(p,size):MAX_QTY;if(qty<Math.min(cap,MAX_QTY)){qty++;update()}else if(size){stk.textContent='Only '+cap+' left in size '+size}};
+  update();
+  body.querySelectorAll('video').forEach(v=>{v.muted=true;const pr=v.play();if(pr)pr.catch(()=>{})});
+}
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+const STATES=["WA","NSW","VIC","QLD","SA","TAS","ACT","NT"];
+
+function orderNo(){
+  const d=new Date(), pad=n=>String(n).padStart(2,'0');
+  const r=Math.random().toString(36).slice(2,6).toUpperCase();
+  return 'SUN-'+pad(d.getDate())+pad(d.getMonth()+1)+'-'+r;
+}
+
+function checkout(p,size,qty){
+  const unit=parseFloat(p.price.replace(/[^0-9.]/g,''))||0, total=unit*qty, no=orderNo();
+  const link=(SHOP.cardLinks||{})[p.id]||'';
+  const payId=SHOP.payId||'PayID coming soon';
+  body.innerHTML=`<div class="co">
+    <form id="of" novalidate>
+      <h2>Checkout</h2>
+      <p class="lede">Three quick steps: your details, pay with Apple Pay or card, then send your order to us on WhatsApp.</p>
+      <p class="err" id="err" hidden></p>
+      <fieldset><legend>1. Your details</legend>
+        <div class="fl">
+          <label class="full">Full name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label class="full">Street address<input name="street" autocomplete="street-address" required></label>
+          <label>Suburb<input name="suburb" autocomplete="address-level2" required></label>
+          <label>State<select name="state" autocomplete="address-level1" required>${STATES.map(x=>`<option>${x}</option>`).join('')}</select></label>
+          <label>Postcode<input name="postcode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" required></label>
+          <label class="full">Notes (optional)<textarea name="notes" placeholder="Anything we should know about your order"></textarea></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>2. Payment</legend>
+        <input type="hidden" name="method" value="card">
+        <p class="warn" style="margin:0">Next you'll pay on a secure Stripe page with Apple Pay, Google Pay or card, then send us your order details on WhatsApp.</p>
+      </fieldset>
+      <button class="btn" type="submit" id="go" style="width:100%">Continue</button>
+      <p class="warn">Your order is confirmed once we've received your payment.</p>
+    </form>
+    <aside class="osum">
+      <img src="media/${p.id}.jpg" alt="">
+      <h3>${esc(p.name)}</h3>
+      <div class="ln"><span>Abaya + matching scarf</span></div>
+      <div class="ln"><span>Size</span><span>${size}</span></div>
+      <div class="ln"><span>Quantity</span><span>${qty} × ${money(unit)}</span></div>
+      <div class="ln tt"><span>Total</span><span>${money(total)}</span></div>
+      <button type="button" class="copy" id="chg" style="margin-top:10px">Change size or quantity</button>
+    </aside></div>`;
+    pd.scrollTop=0;
+
+  body.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{
+    const t=document.getElementById(b.dataset.c).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{b.textContent='Copy failed'}
+  });
+  document.getElementById('chg').onclick=()=>detail(p);
+
+  const f=document.getElementById('of'), err=document.getElementById('err');
+  const go=document.getElementById('go');
+  go.textContent=link?'Continue to payment · '+money(total):'Payment coming soon';
+  if(!link) go.disabled=true;
+  f.onsubmit=async e=>{
+    e.preventDefault(); err.hidden=true;
+    const bad=[...f.querySelectorAll('[required]')].find(el=>!el.checkValidity());
+    if(bad){
+      err.textContent = bad.name==='paid' ? 'Please pay by PayID first, then tick the box.' :
+        bad.name==='postcode' ? 'Please enter a 4-digit postcode.' :
+        bad.name==='email' ? 'Please enter a valid email address.' : 'Please fill in all your details.';
+      err.hidden=false; bad.scrollIntoView({block:'center'}); return;
+    }
+
+    const o={no,product:p.name,size,qty,unit:money(unit),total:money(total),
+      name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),
+      address:`${f.street.value.trim()}, ${f.suburb.value.trim()} ${f.state.value} ${f.postcode.value.trim()}`,
+      notes:f.notes.value.trim(),method:f.method.value,link,date:new Date().toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})};
+
+    receipt(o);
+  };
+}
+
+function receipt(o){
+  const card=o.method==='card';
+  const rows=[['Order number',o.no],['Date',o.date],['Item',o.product+' abaya + matching scarf'],['Size',o.size],['Quantity',o.qty+' × '+o.unit],
+    [card?'Total (Apple Pay or card)':'Total paid by PayID',o.total],['Name',o.name],['Email',o.email],['Phone',o.phone],['Deliver to',o.address]];
+  if(o.notes) rows.push(['Notes',o.notes]);
+  const tail=card?'I paid with Apple Pay / card.':'My PayID payment screenshot is attached.';
+  const text='Hi Sunayra! New order 🛍️\n\n'+rows.map(([k,v])=>k+': '+v).join('\n')+'\n\n'+tail;
+  const wa=SHOP.whatsapp?'https://wa.me/'+SHOP.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(text):'';
+  const pay=card?o.link+(o.link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(o.email)+'&client_reference_id='+encodeURIComponent(o.no):'';
+  const waBtn=(label)=>wa?`<a class="btn" id="wa" href="${wa}" target="_blank" rel="noopener" style="width:100%;background:#1f8f4e;border-color:#1f8f4e;color:#fff">${label}</a>`:`<a class="btn" aria-disabled="true" style="width:100%">WhatsApp ordering coming soon</a>`;
+  body.innerHTML=`<div class="rc"><div class="box">
+    <span class="no">${card?'Almost done':'Your receipt'}</span>
+    <h2>${card?'Two quick steps':'Thank you, '+esc(o.name.split(' ')[0])+'!'}</h2>
+    ${card?`<div class="steps2">
+      <div class="st"><b>1. Pay ${esc(o.total)}</b>
+        <a class="btn" id="paybtn" href="${esc(pay)}" target="_blank" rel="noopener" style="width:100%">Pay with Apple Pay or card</a>
+        ${o.qty>1?`<span class="warn" style="margin:0">On the payment page, set the quantity to <b>${o.qty}</b>.</span>`:''}</div>
+      <div class="st"><b>2. Send us your order details</b>${waBtn('Send order on WhatsApp')}</div>
+    </div>
+    <p class="warn" style="margin:0 0 16px">Stripe emails you a payment receipt. Your order isn't sent to us until you tap Send on WhatsApp.</p>`
+    :`<p class="lede" style="color:var(--soft)"><strong style="color:var(--ink)">One last step:</strong> tap Send on WhatsApp, then attach your PayID payment screenshot before sending. Your order isn't sent to us until you do.</p>
+    <div style="margin-bottom:20px">${waBtn('Send order on WhatsApp')}</div>`}
+    ${rows.map(([k,v])=>`<div class="ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+    <p class="warn">Take a screenshot of this to keep it. We'll confirm your payment and let you know when your order is on its way.</p>
+    <div class="acts"><button type="button" class="btn ghost" id="cp">Copy order details</button><a class="btn ghost" href="#collection">Back to shop</a></div>
+  </div></div>`;
+  pd.scrollTop=0;
+  document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(text.replace(tail,'').trim());e.target.textContent='Copied'}catch{e.target.textContent='Copy failed'}};
+}
+
+function route(){
+  const p=PRODUCTS.find(x=>'#'+x.id===location.hash);
+  if(p){detail(p);pd.classList.add('open');pd.scrollTop=0;document.body.style.overflow='hidden'}
+  else{pd.classList.remove('open');body.innerHTML='';document.body.style.overflow=''}
+}
+addEventListener('hashchange',route); route();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pd.classList.contains('open'))location.hash='collection'});
+
+/* make sure muted videos start on phones */
+document.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{})});
+const SHOP_LINK='https://sunayra.shop';
+document.querySelectorAll('[data-share]').forEach(b=>{const t=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText(SHOP_LINK);b.textContent='Link copied'}catch{b.textContent='sunayra.shop'}setTimeout(()=>b.textContent=t,2500)}});
+document.getElementById('yr').textContent = '© ' + new Date().getFullYear() + ' Sunayra';
+}
+</script>
+</body>
+</html>
