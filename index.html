@@ -93,6 +93,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .pd.open{display:block;animation:up .3s ease}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .pd .bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pd .bar{color:var(--ink);text-transform:none;letter-spacing:0;font-size:16px;text-align:left}
+.pd .bar .logo{color:var(--ink)}
 .pd .back{min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500}
 .spread{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
 .others{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 48px}
@@ -136,6 +138,12 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .co textarea{min-height:80px;resize:vertical}
 .co input:focus-visible,.co select:focus-visible,.co textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 .copy{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:14px Jost,sans-serif;cursor:pointer}
+.payid{border:1px solid var(--ink);border-radius:16px;padding:6px 18px;background:var(--card)}
+.payid .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.payid .r:last-child{border:0}
+.payid .k{font-size:14px;color:var(--soft)}.payid .v{font-weight:500;font-size:18px;white-space:nowrap}
+.co label.paid{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);margin:16px 0 0}
+.co label.paid input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none}
 .drop{display:grid;place-items:center;text-align:center;gap:6px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;cursor:pointer;background:var(--card)}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .drop img{max-height:220px;max-width:100%;border-radius:10px}
@@ -204,8 +212,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
   <div class="head"><h2>How to order</h2></div>
   <ol class="steps">
     <li><h3>Choose your print</h3><p>Pick Noir, Selene or Luna and choose your size: 54, 56, 58 or 60.</p></li>
-    <li><h3>Pay securely</h3><p>Enter your delivery address, then pay with Apple Pay, Google Pay or card on a secure Stripe page.</p></li>
-    <li><h3>Send it on WhatsApp</h3><p>Tap Send on WhatsApp so we have your order details. We'll confirm and post your order.</p></li>
+    <li><h3>Pay by PayID</h3><p>Enter your delivery address, then pay the total by PayID to 0411 801 904, using your order number as the reference.</p></li>
+    <li><h3>Send it on WhatsApp</h3><p>Screenshot your payment, tap Send on WhatsApp and attach the screenshot. We'll confirm and post your order.</p></li>
   </ol>
 </div></section>
 
@@ -226,13 +234,9 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 {
 /* ============ EDIT HERE ============ */
 const SHOP = {
-  whatsapp: "61411801904",
-  // Apple Pay / card: paste a Stripe Payment Link for each abaya (leave "" to show "coming soon")
-  cardLinks: {
-    stripe:  "https://buy.stripe.com/fZudRbezGb6fgJQ9YAcs800",   // Noir
-    lattice: "https://buy.stripe.com/eVq4gB4Z6fmvals7Qscs801",   // Selene
-    bloom:   "https://buy.stripe.com/7sYcN78bi2zJ79g2w8cs802"    // Luna
-  }        // your WhatsApp number with country code, no + or spaces, e.g. "61412345678"
+  payId: "0411 801 904",    // your PayID (phone number)
+  payIdName: "",            // optional: the name your bank shows for this PayID
+  whatsapp: "61411801904"   // WhatsApp number orders are sent to
 };
 /* price: e.g. "$80"
    stock: pieces left in each size. Update these after each sale. 0 = sold out. */
@@ -283,7 +287,7 @@ function detail(p){
         <span class="total"></span></div>
       <div class="buy"><span class="price${p.price?'':' tbc'}">${p.price||'Price coming soon'}</span>
         <button type="button" class="btn pay" aria-disabled="true">Choose a size</button></div>
-      <div class="secure">Pay securely with Apple Pay, Google Pay or card.</div>
+      <div class="secure">Pay by PayID at the next step.</div>
       <p class="note">Want more than one in different sizes? Order each size separately, or message us and we'll put it together for you.</p>
     </div></article>
   <div class="others"><h4>You may also like</h4><div class="grid">${PRODUCTS.filter(x=>x!==p).map(card).join('')}</div></div>`;
@@ -327,11 +331,10 @@ function orderNo(){
 
 function checkout(p,size,qty){
   const unit=parseFloat(p.price.replace(/[^0-9.]/g,''))||0, total=unit*qty, no=orderNo();
-  const link=(SHOP.cardLinks||{})[p.id]||'';
   body.innerHTML=`<div class="co">
     <form id="of" novalidate>
       <h2>Checkout</h2>
-      <p class="lede">Three quick steps: your details, pay with Apple Pay or card, then send your order to us on WhatsApp.</p>
+      <p class="lede">Three quick steps: your details, pay by PayID, then send your order and payment screenshot to us on WhatsApp.</p>
       <p class="err" id="err" hidden></p>
       <fieldset><legend>1. Your details</legend>
         <div class="fl">
@@ -345,9 +348,15 @@ function checkout(p,size,qty){
           <label class="full">Notes (optional)<textarea name="notes" placeholder="Anything we should know about your order"></textarea></label>
         </div>
       </fieldset>
-      <fieldset><legend>2. Payment</legend>
-        <input type="hidden" name="method" value="card">
-        <p class="warn" style="margin:0">Next you'll pay on a secure Stripe page with Apple Pay, Google Pay or card, then send us your order details on WhatsApp.</p>
+      <fieldset><legend>2. Pay by PayID</legend>
+        <div class="payid">
+          <div class="r"><span><span class="k">PayID</span><br><span class="v" id="pid"></span></span><button type="button" class="copy" data-c="pid">Copy</button></div>
+          ${SHOP.payIdName?`<div class="r"><span><span class="k">Name</span><br><span class="v">${esc(SHOP.payIdName)}</span></span></div>`:''}
+          <div class="r"><span><span class="k">Amount</span><br><span class="v" id="amt">${money(total)}</span></span><button type="button" class="copy" data-c="amt">Copy</button></div>
+          <div class="r"><span><span class="k">Reference</span><br><span class="v" id="ref">${no}</span></span><button type="button" class="copy" data-c="ref">Copy</button></div>
+        </div>
+        <p class="warn">Open your banking app, choose Pay to PayID, enter the number above and use the reference so we can match your payment. Then take a screenshot of the payment confirmation.</p>
+        <label class="paid"><input type="checkbox" name="paid" required> I've paid ${money(total)} by PayID with reference ${no}, and I have a screenshot of the payment.</label>
       </fieldset>
       <button class="btn" type="submit" id="go" style="width:100%">Continue</button>
       <p class="warn">Your order is confirmed once we've received your payment.</p>
@@ -361,7 +370,8 @@ function checkout(p,size,qty){
       <div class="ln tt"><span>Total</span><span>${money(total)}</span></div>
       <button type="button" class="copy" id="chg" style="margin-top:10px">Change size or quantity</button>
     </aside></div>`;
-    pd.scrollTop=0;
+  document.getElementById('pid').textContent=SHOP.payId||'PayID coming soon';
+  pd.scrollTop=0;
 
   body.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{
     const t=document.getElementById(b.dataset.c).textContent;
@@ -371,13 +381,12 @@ function checkout(p,size,qty){
 
   const f=document.getElementById('of'), err=document.getElementById('err');
   const go=document.getElementById('go');
-  go.textContent=link?'Continue to payment · '+money(total):'Payment coming soon';
-  if(!link) go.disabled=true;
+  go.textContent='Continue to receipt';
   f.onsubmit=async e=>{
     e.preventDefault(); err.hidden=true;
     const bad=[...f.querySelectorAll('[required]')].find(el=>!el.checkValidity());
     if(bad){
-      err.textContent = 
+      err.textContent = bad.name==='paid' ? 'Please pay by PayID first, then tick the box.' :
         bad.name==='postcode' ? 'Please enter a 4-digit postcode.' :
         bad.name==='email' ? 'Please enter a valid email address.' : 'Please fill in all your details.';
       err.hidden=false; bad.scrollIntoView({block:'center'}); return;
@@ -386,33 +395,24 @@ function checkout(p,size,qty){
     const o={no,product:p.name,size,qty,unit:money(unit),total:money(total),
       name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),
       address:`${f.street.value.trim()}, ${f.suburb.value.trim()} ${f.state.value} ${f.postcode.value.trim()}`,
-      notes:f.notes.value.trim(),method:f.method.value,link,date:new Date().toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})};
+      notes:f.notes.value.trim(),date:new Date().toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})};
 
     receipt(o);
   };
 }
 
 function receipt(o){
-  const card=o.method==='card';
   const rows=[['Order number',o.no],['Date',o.date],['Item',o.product+' abaya + matching scarf'],['Size',o.size],['Quantity',o.qty+' × '+o.unit],
-    ['Total (Apple Pay or card)',o.total],['Name',o.name],['Email',o.email],['Phone',o.phone],['Deliver to',o.address]];
+    ['Total paid by PayID',o.total],['Name',o.name],['Email',o.email],['Phone',o.phone],['Deliver to',o.address]];
   if(o.notes) rows.push(['Notes',o.notes]);
-  const tail='I paid with Apple Pay / card.';
+  const tail='My PayID payment screenshot is attached.';
   const text='Hi Sunayra! New order 🛍️\n\n'+rows.map(([k,v])=>k+': '+v).join('\n')+'\n\n'+tail;
   const wa=SHOP.whatsapp?'https://wa.me/'+SHOP.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(text):'';
-  const pay=card?o.link+(o.link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(o.email)+'&client_reference_id='+encodeURIComponent(o.no):'';
-  const waBtn=(label)=>wa?`<a class="btn" id="wa" href="${wa}" target="_blank" rel="noopener" style="width:100%;background:#1f8f4e;border-color:#1f8f4e;color:#fff">${label}</a>`:`<a class="btn" aria-disabled="true" style="width:100%">WhatsApp ordering coming soon</a>`;
   body.innerHTML=`<div class="rc"><div class="box">
-    <span class="no">${card?'Almost done':'Your receipt'}</span>
-    <h2>${card?'Two quick steps':'Thank you, '+esc(o.name.split(' ')[0])+'!'}</h2>
-    ${card?`<div class="steps2">
-      <div class="st"><b>1. Pay ${esc(o.total)}</b>
-        <a class="btn" id="paybtn" href="${esc(pay)}" target="_blank" rel="noopener" style="width:100%">Pay with Apple Pay or card</a>
-        ${o.qty>1?`<span class="warn" style="margin:0">On the payment page, set the quantity to <b>${o.qty}</b>.</span>`:''}</div>
-      <div class="st"><b>2. Send us your order details</b>${waBtn('Send order on WhatsApp')}</div>
-    </div>
-    <p class="warn" style="margin:0 0 16px">Stripe emails you a payment receipt. Your order isn't sent to us until you tap Send on WhatsApp.</p>`
-    :''}
+    <span class="no">Your receipt</span>
+    <h2>Thank you, ${esc(o.name.split(' ')[0])}!</h2>
+    <p class="lede" style="color:var(--soft)"><strong style="color:var(--ink)">One last step:</strong> tap Send on WhatsApp, then attach your PayID payment screenshot before sending. Your order isn't sent to us until you do.</p>
+    <div style="margin-bottom:20px">${wa?`<a class="btn" id="wa" href="${wa}" target="_blank" rel="noopener" style="width:100%;background:#1f8f4e;border-color:#1f8f4e;color:#fff">Send order on WhatsApp</a>`:`<a class="btn" aria-disabled="true" style="width:100%">WhatsApp ordering coming soon</a>`}</div>
     ${rows.map(([k,v])=>`<div class="ln"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
     <p class="warn">Take a screenshot of this to keep it. We'll confirm your payment and let you know when your order is on its way.</p>
     <div class="acts"><button type="button" class="btn ghost" id="cp">Copy order details</button><a class="btn ghost" href="#collection">Back to shop</a></div>
